@@ -17,10 +17,16 @@ FROM alpine:3.22.7
 
 ARG TARGETARCH
 
-# Require the zlib release that fixes CVE-2026-4738.
+# Require fixed releases for BusyBox, linux-pam, and zlib package findings.
 RUN apk update \
     && apk upgrade --no-cache \
-    && apk add --no-cache 'zlib>=1.4-r0' bash util-linux
+    && apk add --no-cache \
+        'busybox>=1.37.0-r24' \
+        'busybox-binsh>=1.37.0-r24' \
+        'ssl_client>=1.37.0-r24' \
+        'linux-pam>=1.7.1-r0' \
+        'zlib>=1.4-r0' \
+        bash util-linux
 
 COPY bootstrap_template.yaml /bootstrap_template.yaml
 COPY bootstrap_template_tls.yaml /bootstrap_template_tls.yaml
